@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER CHALLENGE - Aprende Seguridad Informática</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>CYBER CHALLENGE</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#modulos">Módulos</a></li>
+            <li><a href="#retos">Retos</a></li>
+            <li><a href="#progreso">Progreso</a></li>
+            <li><a href="#" onclick="abrirMiniJuego(); return false;">Mini-Juego</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- HERO / INICIO -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>CYBER CHALLENGE</h1>
+            <p class="frase">Aprende a protegerte de los peligros de Internet</p>
+            <p class="descripcion">
+                Plataforma educativa basada en retos para estudiantes de octavo año. 
+                Aprende de forma sencilla a reconocer peligros digitales y proteger tus dispositivos, 
+                cuentas e información personal.
+            </p>
+            <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                <button class="btn-principal" onclick="iniciarEntrenamiento()">
+                    <i class="fas fa-play"></i> Iniciar entrenamiento
+                </button>
+                <button class="btn-secundario" onclick="abrirMiniJuego()">
+                    <i class="fas fa-gamepad"></i> Jugar Mini-Juego
+                </button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="circulo"></div>
+            <i class="fas fa-user-shield icono-grande"></i>
+        </div>
+    </section>
+
+    <!-- MÓDULOS -->
+    <section id="modulos" class="seccion">
+        <h2><i class="fas fa-book"></i> Módulos de Aprendizaje</h2>
+        <p class="subtitulo">Aprende los conceptos básicos de seguridad informática</p>
+        <div class="grid-modulos" id="gridModulos"></div>
+    </section>
+
+    <!-- RETOS -->
+    <section id="retos" class="seccion">
+        <h2><i class="fas fa-gamepad"></i> Retos Interactivos</h2>
+        <p class="subtitulo">Actividades variadas + Mini-Juego de memoria. Cada respuesta tiene explicación.</p>
+        
+        <div class="info-retos">
+            <div class="stat-box">
+                <span id="retosCompletados">0</span>
+                <p>Retos completados</p>
+            </div>
+            <div class="stat-box">
+                <span id="puntosTotales">0</span>
+                <p>Puntos totales</p>
+            </div>
+            <div class="stat-box" style="cursor:pointer;" onclick="abrirMiniJuego()">
+                <span><i class="fas fa-th"></i></span>
+                <p>Jugar Parejas</p>
+            </div>
+        </div>
+
+        <div id="contenedorReto"></div>
+
+        <div class="navegacion-retos">
+            <button class="btn-secundario" id="btnAnterior" onclick="retoAnterior()">
+                <i class="fas fa-arrow-left"></i> Anterior
+            </button>
+            <span id="numeroReto">Reto 1 de 10</span>
+            <button class="btn-secundario" id="btnSiguiente" onclick="retoSiguiente()">
+                Siguiente <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- PROGRESO -->
+    <section id="progreso" class="seccion">
+        <h2><i class="fas fa-chart-line"></i> Tu Progreso</h2>
+        <div class="progreso-container">
+            <div class="nivel-actual">
+                <h3>Nivel actual</h3>
+                <div class="badge-nivel" id="badgeNivel">Novato</div>
+            </div>
+            <div class="barra-progreso">
+                <div class="barra-fondo">
+                    <div class="barra-relleno" id="barraProgreso"></div>
+                </div>
+                <p id="porcentajeProgreso">0% completado</p>
+            </div>
+            <div class="estadisticas">
+                <div class="stat">
+                    <i class="fas fa-star"></i>
+                    <span id="puntosProgreso">0</span>
+                    <p>Puntos</p>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="modulosCompletados">0</span>
+                    <p>Módulos</p>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-trophy"></i>
+                    <span id="retosProgreso">0</span>
+                    <p>Retos</p>
+                </div>
+            </div>
+            <div class="certificado" id="certificado" style="display: none;">
+                <i class="fas fa-medal"></i>
+                <h3>¡Felicitaciones!</h3>
+                <p>Has alcanzado el nivel de <strong>Cyber Guardián</strong></p>
+                <p>Completaste más del 70% del entrenamiento.</p>
+            </div>
+            <button class="btn-secundario" onclick="reiniciarProgreso()">
+                <i class="fas fa-redo"></i> Reiniciar progreso
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <p>CYBER CHALLENGE &copy; 2025 | Proyecto de grado técnico - Informática</p>
+        <p>Unidad Educativa Dolores Sucre</p>
+    </footer>
+
+    <!-- Modal de Módulos -->
+    <div id="modalModulo" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+            <div id="contenidoModal"></div>
+        </div>
+    </div>
+
+    <!-- Modal del Mini-Juego (Parejas Cibernéticas) -->
+    <div id="modalJuego" class="modal">
+        <div class="modal-contenido juego-modal">
+            <span class="cerrar-modal" onclick="cerrarMiniJuego()">&times;</span>
+            
+            <!-- Pantalla de inicio -->
+            <div id="pantallaInicioJuego">
+                <h2><i class="fas fa-th"></i> Parejas Cibernéticas</h2>
+                <p style="color:var(--gris); margin:15px 0 20px; line-height:1.6;">
+                    <strong>¿Cómo se juega?</strong><br>
+                    1. Haz clic en una carta para voltearla<br>
+                    2. Haz clic en otra carta<br>
+                    3. Si son pareja (concepto + definición) se quedan abiertas<br>
+                    4. Si no coinciden, se vuelven a esconder<br>
+                    ¡Encuentra las 6 parejas!
+                </p>
+                <div class="record-box">
+                    Mejor marca: <strong id="recordActual">—</strong> movimientos
+                </div>
+                <button class="btn-principal" onclick="iniciarMiniJuego()" style="margin-top:25px;">
+                    <i class="fas fa-play"></i> ¡Empezar a jugar!
+                </button>
+            </div>
+
+            <!-- Pantalla del juego -->
+            <div id="pantallaJuego" style="display:none;">
+                <div class="juego-header">
+                    <div>Movimientos: <span id="movimientosJuego">0</span></div>
+                    <div>Parejas: <span id="parejasJuego">0</span> / 6</div>
+                </div>
+                <div id="tableroMemoria" class="tablero-memoria"></div>
+            </div>
+
+            <!-- Pantalla final -->
+            <div id="pantallaFinalJuego" style="display:none; text-align:center;">
+                <h2 id="tituloFinal">¡Completaste el juego!</h2>
+                <p class="puntos-finales">Lo lograste en <strong id="movimientosFinales">0</strong> movimientos</p>
+                <p id="mensajeFinal" style="color:var(--gris); margin:15px 0;"></p>
+                <div id="tipEducativo" class="ejemplo-caja" style="text-align:left; margin:20px 0;"></div>
+                <button class="btn-principal" onclick="iniciarMiniJuego()">
+                    <i class="fas fa-redo"></i> Jugar de nuevo
+                </button>
+                <button class="btn-secundario" onclick="cerrarMiniJuego()" style="margin-left:10px;">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
